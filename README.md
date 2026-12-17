@@ -1,5 +1,7 @@
 # Crossover Lab
 
+[**Open the live simulator ↗**](https://mohammedkashimji1.github.io/crossover-lab/) · [View the Python strategy](strategy.py) · [Browse the tests](test_backtest.py)
+
 **Mohammed Kashimji** · Python, pandas, NumPy, Matplotlib and JavaScript
 
 Crossover Lab started as my strategy backtesting assignment for the ALPHANUMERIQ internship application. I wanted to answer a simple question. After trading fees, would buying and selling on moving-average crossovers beat buying once and holding?

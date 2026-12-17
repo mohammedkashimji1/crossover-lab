@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a moving-average backtest by Mohammed Kashimji. Compare nine trading rules and inspect costs, trades and drawdowns on synthetic prices.">
+  <title>Crossover Lab · Mohammed Kashimji</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header><nav class="wrap">
+  <a class="author" href="https://github.com/mohammedkashimji1"><img src="mark.svg" width="34" height="34" alt="">Mohammed Kashimji</a>
+  <a href="#assignment">Assignment</a><a class="source" href="https://github.com/mohammedkashimji1/crossover-lab">GitHub <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main class="wrap">
+  <div class="intro">
+    <div><p class="eyebrow">Strategy backtesting &nbsp; / &nbsp; Python + JavaScript</p>
+    <h1>Crossover Lab</h1>
+    <p>Can a moving-average rule beat buying and holding? Change the settings to see when it trades and what it costs.</p></div>
+    <a class="jump" href="#method">How it works ↓</a>
+  </div>
+  <noscript>Enable JavaScript to run the demo. The original assignment results are available below.</noscript>
+  <div id="status" role="status">Loading the synthetic sample…</div>
+  <section id="lab" aria-label="Backtest simulator" hidden>
+    <div class="settings">
+      <label>Synthetic market<select id="symbol">
+        <option value="CYCLE">Cyclical</option><option value="DRIFT">Upward drift</option><option value="RANGE">Range-bound</option>
+      </select></label>
+      <label>Fast average<select id="fast"><option value="10">10 days</option><option selected value="20">20 days</option><option value="30">30 days</option></select></label>
+      <label>Slow average<select id="slow"><option value="40">40 days</option><option selected value="50">50 days</option><option value="75">75 days</option></select></label>
+      <label>Fee per side<select id="fee"><option value="0">0.00%</option><option value="0.001" selected>0.10%</option><option value="0.0025">0.25%</option><option value="0.005">0.50%</option></select></label>
+      <button class="plain" id="reset">Reset</button>
+    </div>
+    <div class="metrics" aria-live="polite">
+      <div>Strategy return<strong id="net"></strong><small id="ending"></small></div>
+      <div>Buy and hold<strong id="benchmark"></strong><small id="delta"></small></div>
+      <div>Max drawdown<strong id="drawdown"></strong><small>Largest fall from a peak</small></div>
+      <div>Closed trades<strong id="count"></strong><small id="wins"></small></div>
+    </div>
+    <div class="charthead"><div><h2 id="chartTitle">Account value</h2><p id="dates"></p></div>
+      <div class="tabs" role="group" aria-label="Chart type">
+        <button id="equity" aria-pressed="true">Equity</button><button id="signals" aria-pressed="false">Signals</button>
+      </div>
+    </div>
+    <div id="legend"></div>
+    <div id="plot" tabindex="0" aria-label="Interactive chart. Use the left and right arrow keys to explore dates.">
+      <svg id="graph" role="img" aria-labelledby="chartTitle" aria-describedby="summary"></svg>
+      <div id="tip" hidden></div>
+    </div>
+    <p id="summary"></p>
+    <details id="tradelog"><summary>Trade log <span id="badge"></span></summary>
+      <div class="ledger"><table><thead><tr><th>Entry</th><th>Buy price</th><th>Exit</th><th>Sell price</th><th>Net P&amp;L</th><th>Return</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <button class="plain" id="download">Download trades ↓</button>
+    </details>
+  </section>
+  <section id="method" class="story">
+    <div><p class="eyebrow">The rule</p><h2>How it works</h2></div>
+    <div>
+      <p>The fast line averages fewer closing prices, so it reacts more quickly. When it crosses above the slow line, the simulator invests all available cash at the next open. A crossing below sells the position at the next open.</p>
+      <p>Each run starts with $100,000 and allows fractional shares. Both strategies pay a fee on each purchase and sale. Any remaining shares are sold at the end. The model ignores dividends, interest and additional slippage.</p>
+      <a href="sample.csv" download>Download the synthetic prices ↓</a>
+    </div>
+  </section>
+  <section class="story" id="assignment">
+    <div><p class="eyebrow">ALPHANUMERIQ</p><h2>The assignment</h2></div>
+    <div>
+      <p>This project began as a backtesting internship assessment. The task was to clean inconsistent price data, implement a configurable strategy in Python and compare its results against buy-and-hold.</p>
+      <p>The original 20/50 rule lost <b>5.69%</b> across three equally funded accounts. Buy-and-hold lost <b>14.00%</b> on the supplied data from January 2023 to November 2025.</p>
+      <table><thead><tr><th>Symbol</th><th>Trades</th><th>20/50 rule</th><th>Buy &amp; hold</th></tr></thead>
+        <tbody><tr><th>AAPL</th><td>6</td><td>−23.67%</td><td>−30.50%</td></tr>
+        <tr><th>GOOGL</th><td>8</td><td>−1.17%</td><td>+15.20%</td></tr>
+        <tr><th>MSFT</th><td>6</td><td>+7.78%</td><td>−26.69%</td></tr></tbody></table>
+      <p>Only 20 trades closed. The strongest of nine parameter pairs, 30/50, averaged +4.31% on the same sample. A separate period would be needed to test whether that result holds up.</p>
+      <p>The original prices stay private. The simulator above uses generated data, so its results differ.</p>
+      <a href="https://github.com/mohammedkashimji1/crossover-lab#readme">Read the implementation notes ↗</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>Mohammed Kashimji · Independent educational project</span><a href="#">Back to top ↑</a></footer>
+</body></html>
