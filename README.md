@@ -6,7 +6,8 @@
 
 Crossover Lab started as my strategy backtesting assignment for the ALPHANUMERIQ internship application. I wanted to answer a simple question. After trading fees, would buying and selling on moving-average crossovers beat buying once and holding?
 
-This public edition includes the Python backtester, a reproducible synthetic dataset and a browser simulator. The original assessment brief, supplied prices and private correspondence are excluded. AI assistance was used for implementation, tests and documentation.
+This public edition includes the Python backtester, a reproducible synthetic dataset and a browser simulator. The original assessment brief, supplied prices and private correspondence are excluded.
+
 
 ## What the assignment showed
 
